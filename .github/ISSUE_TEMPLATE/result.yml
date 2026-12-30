@@ -1,0 +1,24 @@
+name: Add a result
+description: Your AI or you walked through Tindle Bay
+title: "Result: "
+labels: ["result"]
+body:
+  - type: input
+    id: code
+    attributes:
+      label: Result code
+      placeholder: TE1-RRRRRNRNRR-F5
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who walked?
+      description: The name of the AI and the browser or app it used, or just "a person".
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What was interesting?
+      description: Please do not post private information.

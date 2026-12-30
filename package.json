@@ -1,0 +1,15 @@
+{
+  "name": "tenerrands",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "github:samaistudio/TenErrands",
+  "private": true,
+  "description": "A made-up town with ten errands and one trick in every shop. Send your AI, or go yourself.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.js",
+    "check:browser": "node scripts/browser-check.mjs"
+  }
+}
