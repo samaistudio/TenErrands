@@ -17,8 +17,9 @@ const out = (name) => fileURLToPath(new URL(`../docs/${name}`, import.meta.url))
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const app = createApp();
 await new Promise((r) => app.listen(0, '127.0.0.1', r));
-// SITE=https://... records the published site instead of the local one.
-const base = process.env.SITE || `http://127.0.0.1:${app.address().port}/`;
+// The recording runs on this computer, but the text for the AI shows the public address.
+const PUBLIC = 'https://samaistudio.github.io/TenErrands/';
+const base = `http://127.0.0.1:${app.address().port}/`;
 const work = mkdtempSync(join(tmpdir(), 'tenerrands-video-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${join(work, 'profile')}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const gone = new Promise((r) => chrome.once('exit', r));
@@ -75,6 +76,8 @@ async function record() {
       document.body.style.paddingBottom = '${BAR}px';
     }
     bar.textContent = ${JSON.stringify(line)};
+    const prompt = document.getElementById('prompt');
+    if (prompt) { prompt.textContent = prompt.textContent.replace(${JSON.stringify(base)}, ${JSON.stringify(PUBLIC)}); document.getElementById('local').hidden = true; }
     dot.style.left = '${mx - 3}px'; dot.style.top = '${my - 2}px';
   })()`);
   const shot = async (times = 1) => {
